@@ -74,6 +74,7 @@ in
         };
       })
     else pkgsUnstable.opencode)
+    pkgsUnstable.mcp-nixos
     ripgrep # para que opencode lea .gitignore
     pkgsUnstable.codex
     uv # para github spec kit, ver alternativa https://nixos.freundcloud.com/tooling/Github-spec-kit/

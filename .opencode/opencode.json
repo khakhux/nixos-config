@@ -4,8 +4,8 @@
     "servers": {
       "nixos": {
         "type": "local",
-        "command": ["uvx", "mcp-nixos"],
-        "disabled": true
+        "command": ["/run/current-system/sw/bin/mcp-nixos"],
+        "disabled": false
       }
     }
   }

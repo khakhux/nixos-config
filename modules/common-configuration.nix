@@ -1,5 +1,5 @@
 # modules/common-configuration.nix
-{ config, pkgs, ... }:
+{ config, pkgs, pkgsUnstable, ... }:
 
 let
   users = import ../users.nix;
@@ -47,6 +47,7 @@ in
     htop
     tmux
     usbutils
+    pkgsUnstable.mcp-nixos
   ];
 
   age.secrets.github-token = {
