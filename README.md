@@ -100,15 +100,6 @@ idea-java21
 
 `currolaptop` also adds `uv` and `~/.local/bin` to the environment for GitHub Spec Kit helpers.
 
-## Update OpenCode
-
-`opencode`, `openspec`, and `codex` are installed from `nixpkgs-unstable`. The helper updates only that flake input:
-
-```sh
-./scripts/update-opencode.sh
-./scripts/update-opencode.sh --rebuild
-```
-
 ## Add secrets
 
 This flake uses [agenix](https://github.com/ryantm/agenix/) for secrets, including the GitHub token used by `nix flake update`. Native hosts declare the token in `modules/common-configuration.nix`; `currolaptop` declares it in `modules-dev/configuration.nix`.

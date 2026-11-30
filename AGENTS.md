@@ -23,15 +23,6 @@ sudo nixos-rebuild switch --flake ... --option ssl-cert-file /etc/ssl/proxy-cert
 
 There is no CI or full test suite. Before host-specific checks or rebuilds, run `hostname` and confirm the intended host target; do not assume the current host from prior session context. For a lightweight check, parse changed Nix files with `nix-instantiate --parse` and evaluate the intended host's flake attribute with `nix eval`. `scripts/check-fast.sh` parses and format-checks changed maintained Nix files and syntax-checks/lints changed shell scripts; see `hosts/README.md` for its Nix-shell invocation. The full system check is a successful `nixos-rebuild switch`.
 
-## Update opencode (unstable input)
-
-```bash
-./scripts/update-opencode.sh            # checks version bump in nixpkgs-unstable
-./scripts/update-opencode.sh --rebuild  # also rebuilds currolaptop immediately
-```
-
-`opencode`, `openspec`, and `codex` are installed from `pkgsUnstable`, not stable nixpkgs. This script updates only the `nixpkgs-unstable` lock entry.
-
 ## Dev shell (Java/Maven/IntelliJ)
 
 ```bash
