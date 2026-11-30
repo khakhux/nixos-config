@@ -1,19 +1,11 @@
 # modules/common-configuration.nix
-{ config, pkgs, interfaceName, ipAddress, extraGroups, ... }:
+{ config, pkgs, pkgsUnstable, ... }:
 
 let
-  staticNetwork = import ./static-network.nix {
-    inherit interfaceName ipAddress;
-  };
   users = import ../users.nix;
 in
 
 {
-  imports = [
-    staticNetwork
-    ./hardened-ssh.nix
-  ];
-  
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -38,11 +30,7 @@ in
 
   users.users.${users.mainUser} = {
     isNormalUser = true;
-    extraGroups = [ "wheel" extraGroups ]; # Enable 'sudo' for the user.
-    openssh.authorizedKeys.keyFiles = [
-      ../ssh-keys/id_yubikey_usbc.pub
-      ../ssh-keys/id_yubikey_usba.pub
-    ];
+    extraGroups = [ "wheel" ]; # Enable 'sudo' for the user.
     packages = with pkgs; [
       tree
     ];
@@ -59,14 +47,12 @@ in
     htop
     tmux
     usbutils
+    pkgsUnstable.mcp-nixos
   ];
-
-  #networking.firewall.enable = true;
-  networking.firewall.allowedTCPPorts = [ 22 ];
 
   age.secrets.github-token = {
     file = ../secrets/github-token.age;
-    owner = envs.mainUser;
+    owner = users.mainUser;
     mode = "0400";
   };
 

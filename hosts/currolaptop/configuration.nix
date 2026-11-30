@@ -74,6 +74,7 @@ in
         };
       })
     else pkgsUnstable.opencode)
+    pkgsUnstable.mcp-nixos
     ripgrep # para que opencode lea .gitignore
     unzip
     pkgsUnstable.codex
