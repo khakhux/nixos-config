@@ -75,6 +75,7 @@ in
       })
     else pkgsUnstable.opencode)
     ripgrep # para que opencode lea .gitignore
+    unzip
     pkgsUnstable.codex
     uv # para github spec kit, ver alternativa https://nixos.freundcloud.com/tooling/Github-spec-kit/
   ];
