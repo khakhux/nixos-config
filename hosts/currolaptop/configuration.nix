@@ -23,8 +23,30 @@ in
 
   environment.sessionVariables.REQUESTS_CA_BUNDLE = "/etc/ssl/certs/ca-bundle.crt";
 
-  # NixOS host SSH keys are the agenix decryption identities.
-  services.openssh.enable = true;
+  # Windows Orca connects to localhost:2222 through WSL localhost forwarding.
+  # Keep SSH local to this laptop and separate from Windows OpenSSH on port 22.
+  services.openssh = {
+    enable = false;
+    ports = [ 2222 ];
+    listenAddresses = [ { addr = "127.0.0.1"; } ];
+    openFirewall = false;
+    settings = {
+      AllowUsers = [ envs.mainUser ];
+      PermitRootLogin = "no";
+      PubkeyAuthentication = true;
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      # Required by Orca's managed SSH server connection.
+      AllowTcpForwarding = true;
+      X11Forwarding = false;
+    };
+  };
+
+  # Dedicated Windows Orca public key for key-only SSH access.
+  # Never copy its private key into WSL or this repository.
+  users.users.${envs.mainUser}.openssh.authorizedKeys.keys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPYc9zhyLY/3whcEd1dr9tnpHxu0pgPa90xMewmx0t3R orca-windows"
+  ];
 
   # WSL has no host SSH keys; use the key that matches the agenix recipient.
   age.identityPaths = lib.mkForce [ "/home/cacu/.ssh/id_github" ];
