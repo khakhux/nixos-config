@@ -17,6 +17,17 @@ in
     })
   ];
 
+  # Disable automatic Windows drive mounts and Windows executable interop.
+  # These restrictions apply to every user in this WSL distro.
+  wsl.wslConf = {
+    automount.enabled = false;
+    interop = {
+      enabled = false;
+      appendWindowsPath = false;
+    };
+  };
+  wsl.interop.includePath = false;
+
   system.build.nativeUtils = lib.mkForce (
     pkgsUnstable.callPackage "${nixos-wsl}/utils" {}
   );
