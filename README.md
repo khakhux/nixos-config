@@ -78,6 +78,48 @@ Server and desktop configurations are under `hosts/servers/` and
 
 There is no CI or full test suite. After confirming `hostname` matches the intended flake target, use `nix eval` for host-specific checks. For changed Nix and shell files, run the fast parse/format/lint checks documented in [hosts/README.md](hosts/README.md). The full system validation is a successful `nixos-rebuild switch`.
 
+## Run OpenCode as `ai-agent` on `currolaptop`
+
+`currolaptop` has a dedicated `ai-agent` account with a private home and no
+`wheel` or `docker` membership. Both `cacu` and `ai-agent` belong to
+`agent-projects`. After applying the configuration, start a fresh login session
+and check membership with `getent group agent-projects`.
+
+File permissions are managed separately. Prefer sharing selected checkouts
+under `/workspaces` rather than the whole tree. For example:
+
+```sh
+project=/workspaces/nixos-config
+sudo chgrp -hR agent-projects "$project"
+sudo chmod -R g+rwX "$project"
+sudo find "$project" -type d -exec chmod g+s {} +
+```
+
+Setgid makes new entries inherit the directory's group, but does not make them
+group-writable by itself. Use `umask 0002` in both users' project shells if you
+want files created by ordinary tools to remain writable by both. If you apply
+these commands to all of `/workspaces`, the agent can also rename or replace
+top-level entries there. Keep private checkouts and secrets outside any shared
+tree.
+
+Start OpenCode from a login shell for `ai-agent`:
+
+```sh
+sudo -iu ai-agent
+cd /workspaces/nixos-config
+umask 0002
+opencode --standalone
+```
+
+Sign in to Copilot separately in this session if needed. Don't preserve your
+environment with `sudo -E` or forward your SSH agent or Git credentials. Group
+permissions let the agent write local files, including `.git` hooks and
+remotes; they don't enforce a no-push policy. Use only a server-enforced
+read-only credential if the agent needs private fetch access. Review changes
+and push from a private checkout the agent cannot modify. For NixOS changes,
+also run `sudo nixos-rebuild switch` from that private checkout, never directly
+from an agent-writable tree.
+
 ## Corporate Docker registry
 
 Pulls from `harbor.dockersl.central.sepg.minhac.age` need the corporate certificate chain trusted by Docker itself, in addition to the system trust store. `modules-dev/configuration.nix` installs the required certificates and writes a combined bundle to:

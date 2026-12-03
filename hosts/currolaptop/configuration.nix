@@ -28,6 +28,17 @@ in
   };
   wsl.interop.includePath = false;
 
+  # Local OpenCode account; use a separate group for shared projects.
+  users.groups.ai-agent = { };
+  users.groups.agent-projects.members = [ envs.mainUser "ai-agent" ];
+  users.users.ai-agent = {
+    isNormalUser = true;
+    description = "OpenCode agent";
+    group = "ai-agent";
+    homeMode = "0700";
+    packages = [ pkgs.git ];
+  };
+
   system.build.nativeUtils = lib.mkForce (
     pkgsUnstable.callPackage "${nixos-wsl}/utils" {}
   );
@@ -120,9 +131,8 @@ in
   #};  
   
   systemd.tmpfiles.rules = [
-    "L+ /workspaces - - - - ${config.users.users.${envs.mainUser}.home}/workspaces"
     "L+ /workspaces-java - - - - /workspaces/nixos-config/dev-envs/java21/workspaces-java/"
-    "L+ /repos - - - - ${config.users.users.${envs.mainUser}.home}/workspaces/nixos-config/dev-envs/java21/workspaces-java"
+    "L+ /repos - - - - /workspaces/nixos-config/dev-envs/java21/workspaces-java"
   ];
 
   # Clipse clipboard manager listener service

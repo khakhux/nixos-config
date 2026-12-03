@@ -62,7 +62,7 @@ in
     initExtra = ''
       nrs() {
         local host=$(hostname)
-        sudo nixos-rebuild switch --flake ~/workspaces/nixos-config#"$host"
+        sudo nixos-rebuild switch --flake /workspaces/nixos-config#"$host"
       }
     '';
   };
