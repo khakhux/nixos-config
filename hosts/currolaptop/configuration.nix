@@ -28,6 +28,9 @@ in
   };
   wsl.interop.includePath = false;
 
+  # Override NixOS-WSL's passwordless sudo default.
+  security.sudo.wheelNeedsPassword = true;
+
   # Local OpenCode account; use a separate group for shared projects.
   users.groups.ai-agent = { };
   users.groups.agent-projects.members = [ envs.mainUser "ai-agent" ];
