@@ -114,13 +114,7 @@ in
     gocatcli
     clipse # clipboard manager https://github.com/savedra1/clipse
     python314
-    (if pkgsUnstable.opencode.version == "2.2.5" then
-      pkgsUnstable.opencode.overrideAttrs (_: previousAttrs: {
-        node_modules = previousAttrs.node_modules.overrideAttrs {
-          outputHash = "sha256-prx9dX7kUvs/E3zopkaPk5LXh3xJAy5sZeum/W8L7cA=";
-        };
-      })
-    else pkgsUnstable.opencode)
+    pkgsUnstable.opencode
     pkgsUnstable.mcp-nixos
     ripgrep # para que opencode lea .gitignore
     unzip
