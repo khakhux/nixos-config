@@ -120,6 +120,7 @@ in
     unzip
     pkgsUnstable.codex
     uv # para github spec kit, ver alternativa https://nixos.freundcloud.com/tooling/Github-spec-kit/
+    pkgsUnstable.nono
   ];
   #system.activationScripts.make-jdk-dir = "mkdir -p /usr/lib/jvm/default-jdk";
   #fileSystems."/usr/lib/jvm/default-jdk" = {

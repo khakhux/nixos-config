@@ -26,4 +26,11 @@ in
   home.sessionPath = [
     "$HOME/.local/bin"
   ];
+
+  programs.bash = {
+    enable = true;
+    shellAliases = { 
+      opencode-safe = "nono run --profile opencode-local -- opencode --standalone";
+    };
+  };
 }
