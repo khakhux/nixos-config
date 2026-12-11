@@ -155,7 +155,7 @@ in
   };
 
   # The secret is encrypted to this user's GitHub SSH key.
-  age.identityPaths = [ "/home/${envs.mainUser}/.ssh/id_github" ];
+  age.identityPaths = [ "/home/${users.mainUser}/.ssh/id_github" ];
 
   # Enable automatic updates (optional but good for servers)
   system.autoUpgrade.enable = true;
