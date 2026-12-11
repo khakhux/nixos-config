@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "name": "java-dev-local",
+    "version": "1.0.0",
+    "description": "Java / Maven profile for this machine's JDK install"
+  },
+  "extends": "java-dev",
+  "filesystem": {
+    "read": [
+      "$JAVA_HOME"
+    ]
+  },
+  "workdir": {
+    "access": "readwrite"
+  },  
+  "network": {
+    "allow_domain": [
+      "palma1.central.sepg.minhac.age",
+      "srv-analiza.oficinas.sepg.minhac.age"
+    ]
+  }
+}

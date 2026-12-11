@@ -1,0 +1,22 @@
+{
+  "extends": "nolabs-ai/opencode",
+  "meta": {
+    "name": "opencode-local",
+    "version": "1.0.0"
+  },
+  "groups": {
+    "include": ["git_config"]
+  },
+  "network": {
+    "allow_domain": ["oip.ghe.com"]
+  },
+  "linux": {
+    "isolate": {
+      "network": true,
+      "loopback": true
+    }
+  },
+  "security": {
+    "wsl2_proxy_policy": "insecure_proxy"
+  }
+}

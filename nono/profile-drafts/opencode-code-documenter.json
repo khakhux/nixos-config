@@ -1,0 +1,4 @@
+nono run \
+--read ./src \
+--allow ./docs \
+-- doc-generator 

@@ -1,0 +1,5 @@
+nono run \
+--read ./src \
+--read ./tests \
+--write ./reviews \
+-- code-review-agent

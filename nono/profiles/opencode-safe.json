@@ -1,0 +1,18 @@
+{
+  "extends": "nolabs-ai/opencode",
+  "meta": {
+    "name": "opencode-safe",
+    "version": "1.0.0"
+  },
+  "groups": {
+    "include": ["git_config"]
+  },
+  "workdir": {
+    "access": "readwrite"
+  },  
+  "filesystem": {
+    "read": [
+      "/workspaces"
+    ]
+  }
+}
