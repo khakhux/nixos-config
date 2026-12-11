@@ -86,6 +86,7 @@ in
     (import ../../../scripts/my-awesome-script.nix { inherit pkgs; })
     mosquitto
     gocryptfs
+    python3
   ];
 
   users.users.${users.mainUser}.openssh.authorizedKeys.keys = [   
