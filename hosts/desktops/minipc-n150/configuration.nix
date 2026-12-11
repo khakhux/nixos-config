@@ -151,6 +151,7 @@ in
     pkgsUnstable.esphome
     libusb1
     pkgsUnstable.opencode
+    pkgsUnstable.nono
     ripgrep # para que opencode lea .gitignore
     uv # para github spec kit, ver alternativa https://nixos.freundcloud.com/tooling/Github-spec-kit/
     python3
