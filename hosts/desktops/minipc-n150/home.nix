@@ -14,6 +14,22 @@ in
   ];
 
   home.file.".ssh/known_hosts_nix".source = ./known_hosts;
+
+  programs.plasma = {
+    enable = true;
+    # Keep KDE settings that are not explicitly managed here.
+    overrideConfig = false;
+    workspace = {
+      wallpaperSlideShow = {
+        path = [
+          ../wallpapers/linux
+          ../wallpapers/nixos
+        ];
+        interval = 600; # Seconds between wallpaper changes.
+      };
+      wallpaperFillMode = "preserveAspectCrop";
+    };
+  };
   
   xdg.configFile =
     let

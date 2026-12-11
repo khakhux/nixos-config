@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ config, lib, pkgs, pkgsUnstable, ... }:
+{ config, lib, pkgs, pkgsUnstable, inputs, ... }:
 
 let
   envs = import ./user.nix;
@@ -14,6 +14,10 @@ in
       ./hardware-configuration.nix
       ../../../modules/desktop.nix
     ];
+
+  home-manager.users.${envs.mainUser}.imports = [
+    inputs.plasma-manager.homeModules.plasma-manager
+  ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
