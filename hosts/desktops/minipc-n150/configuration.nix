@@ -160,6 +160,7 @@ in
     uv # para github spec kit, ver alternativa https://nixos.freundcloud.com/tooling/Github-spec-kit/
     python3
     grayjay
+    gocryptfs
 ];
 
 programs.nix-ld.enable = true;
