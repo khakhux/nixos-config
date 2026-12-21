@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "name": "opencode-java-dev-wsl",
+    "version": "1.0.0",
+    "description": "Java / Maven profile for this machine's JDK install"
+  },
+  "extends": ["opencode-safe", "java-dev"],
+  "filesystem": {
+    "read": [
+      "$JAVA_HOME"
+    ]
+  },
+  "groups": {
+    "include": ["git_config"]
+  },
+  "workdir": {
+    "access": "readwrite"
+  },  
+  "network": {
+    "allow_domain": [
+      "palma1.central.sepg.minhac.age",
+      "srv-analiza.oficinas.sepg.minhac.age",
+      "molar.igae.hacienda.gob.es",
+      "*.oip.ghe.com"
+    ]
+  },
+  "security": {
+    "wsl2_proxy_policy": "insecure_proxy"
+  },
+  "session_hooks": {
+    "before": { "script": "nix develop /workspaces/nixos-config/dev-envs/java21/java21-dev.sh", "timeout_secs": 30 }
+  }
+}

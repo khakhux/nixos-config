@@ -48,6 +48,7 @@ in
     enable = true;
     shellAliases = { 
       opencode-safe = "nono run --profile opencode-safe --allow-cwd -- opencode --standalone";
+      opencode-java = "nono run --profile opencode-java-dev-wsl -- opencode --standalone";      
     };
   };
 }
